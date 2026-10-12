@@ -15,7 +15,7 @@ const Stock = sequelize.define(
             allowNull: false,
         },
         QUANTITE: {
-            type: DataTypes.float,
+            type: DataTypes.FLOAT,
             allowNull: false,
         }
 

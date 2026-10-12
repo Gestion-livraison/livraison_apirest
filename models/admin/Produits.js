@@ -20,7 +20,7 @@ const Produits = sequelize.define(
             allowNull: false,
         },
         PRIX_UNITAIRE: {
-            type: DataTypes.float,
+            type: DataTypes.FLOAT,
             allowNull: false,
         }
 

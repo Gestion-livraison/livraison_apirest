@@ -10,7 +10,7 @@ const all_sidebar_items_router = require("../administration/Profil/sidebar_items
 const sidebar_router = require("../administration/sidebar/sidebar_provider");
 
 const commande_routes = require('./comande.routes')
-const client_routes = require('./client.routes')
+const client_routes = require('./clients.routes')
 const stock_routes = require('./stock.routes')
 const produit_routes = require('./produit.routes')
 const typeproduit_routes = require('./type_produit.routes')

@@ -10,7 +10,7 @@ const Stock = sequelize.define(
             primaryKey: true,
             autoIncrement: true,
         },
-        ID_PRODUITS: {
+        ID_PRODUIT: {
             type: DataTypes.INTEGER,
             allowNull: false,
         },

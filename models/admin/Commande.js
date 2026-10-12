@@ -2,6 +2,7 @@ const { DataTypes } = require("sequelize")
 const sequelize = require("../../utils/sequerize")
 const statut = require("./Statut")
 const Clients = require("./Clients")
+const Produits = require("./Produits")
 
 const commande = sequelize.define(
     "commande",
@@ -13,6 +14,10 @@ const commande = sequelize.define(
             autoIncrement: true,
         },
         ID_CLIENT: {
+            type: DataTypes.INTEGER,
+            allowNull: false,
+        },
+        ID_PRODUIT: {
             type: DataTypes.INTEGER,
             allowNull: false,
         },
@@ -41,7 +46,9 @@ const commande = sequelize.define(
         timestamps: false,
     },
 )
+
 commande.belongsTo(statut, { foreignKey: "ID_STATUT", as: "statut" })
 commande.belongsTo(Clients, { foreignKey: "ID_CLIENT", as: "client" })
+commande.belongsTo(Produits, { foreignKey: "ID_PRODUIT", as: "produit" })
 
 module.exports = commande

@@ -1,21 +1,16 @@
-const {DataTypes } = require('sequelize');
+const { DataTypes } = require('sequelize');
 const sequelize = require('../../utils/sequerize');
 const profiles = require('./Profils');
-// const Proprietaire = require('./Proprietaire');
-// const Assureur = require('./Assureur');
-// const chauffeur = require('./Chauffeur');
+const clients = require('./Clients');
+const employe = require('./Employe');
 
 
 const utilisateur = sequelize.define("utilisateur", {
-    USER_ID : {
+    USER_ID: {
         type: DataTypes.INTEGER,
         allowNull: false,
         primaryKey: true,
         autoIncrement: true
-    },
-    IDENTIFICATION: {
-        type: DataTypes.STRING(30),
-        allowNull: false,
     },
     USER_NAME: {
         type: DataTypes.STRING(30),
@@ -25,30 +20,23 @@ const utilisateur = sequelize.define("utilisateur", {
         type: DataTypes.INTEGER,
         allowNull: false
     },
-    TELEPHONE:{
+    TELEPHONE: {
         type: DataTypes.STRING(100),
         allowNull: false,
     },
-    PROPRIETAIRE_ID: {
+    ID_CLIENT: {
         type: DataTypes.INTEGER,
         allowNull: true
     },
-    CHAUFFEUR_ID: {
+    ID_EMPLOYE: {
         type: DataTypes.INTEGER,
         allowNull: true
     },
-    ID_GESTIONNAIRE_VEHICULE: {
+    PROFIL_ID: {
         type: DataTypes.INTEGER,
         allowNull: true
     },
-    PROFIL_ID:{
-        type: DataTypes.INTEGER,
-        allowNull: true
-    },
-    ID_ASSURREUR:{
-        type: DataTypes.INTEGER,
-        allowNull: true
-    },
+
     STATUT: {
         type: DataTypes.TINYINT(4),
         allowNull: false
@@ -58,21 +46,17 @@ const utilisateur = sequelize.define("utilisateur", {
     tableName: 'users',
     timestamps: false
 })
-utilisateur.belongsTo(profiles,{
-    as:'profile',
-    foreignKey:'PROFIL_ID'
+utilisateur.belongsTo(profiles, {
+    as: 'profile',
+    foreignKey: 'PROFIL_ID'
 })
-// utilisateur.belongsTo(Assureur,{
-//     as:'assurreur',
-//     foreignKey:'ID_ASSURREUR'
-// })
-// utilisateur.belongsTo(Proprietaire,{
-//     as:'proprietaire',
-//     foreignKey:'PROPRIETAIRE_ID'
-// })
-// utilisateur.belongsTo(chauffeur,{
-//     as:'chauffeur',
-//     foreignKey:'CHAUFFEUR_ID'
-// })
+utilisateur.belongsTo(employe, {
+    as: 'employe',
+    foreignKey: 'ID_EMPLOYE'
+})
+utilisateur.belongsTo(clients, {
+    as: 'client',
+    foreignKey: 'ID_CLIENT'
+})
 
 module.exports = utilisateur

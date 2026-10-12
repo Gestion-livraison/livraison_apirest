@@ -1,5 +1,6 @@
 const { DataTypes } = require("sequelize")
 const sequelize = require("../../utils/sequerize")
+const typeproduit = require("./Type_produits")
 
 const Produits = sequelize.define(
     "Produits",
@@ -14,7 +15,7 @@ const Produits = sequelize.define(
             type: DataTypes.STRING(50),
             allowNull: false,
         },
-        ID_TYPE_PRODUITS: {
+        ID_TYPE_PRODUIT: {
             type: DataTypes.INTEGER,
             allowNull: false,
         },
@@ -30,5 +31,8 @@ const Produits = sequelize.define(
         timestamps: false,
     },
 )
-
+Produits.belongsTo(typeproduit, {
+    as: 'typeproduit',
+    foreignKey: 'ID_TYPE_PRODUIT'
+})
 module.exports = Produits

@@ -1,10 +1,10 @@
 const { DataTypes } = require("sequelize")
 const sequelize = require("../../utils/sequerize")
 
-const culture = sequelize.define(
-   "culture",
+const Typeproduits = sequelize.define(
+   "Typeproduits",
    {
-      ID_CULTURE: {
+      ID_TYPE_PRODUITS: {
          type: DataTypes.INTEGER,
          allowNull: false,
          primaryKey: true,
@@ -14,20 +14,13 @@ const culture = sequelize.define(
          type: DataTypes.STRING(50),
          allowNull: false,
       },
-      ID_TYPE_CULTURE: {
-         type: DataTypes.INTEGER,
-         allowNull: false,
-      },
-      PATH_CULTURE: {
-         type: DataTypes.STRING(250),
-         allowNull: false,
-      },
+
    },
    {
       freezeTableName: true,
-      tableName: "culture",
+      tableName: "type_produits",
       timestamps: false,
    },
 )
 
-module.exports = culture
+module.exports = Typeproduits

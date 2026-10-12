@@ -177,13 +177,7 @@ Voici une description détaillée de chaque répertoire et fichier :
 `Règle 15`: Chaque fonction doit être commentée en suivant le format de <a href="https://jsdoc.app/">JSDoc</a>
 
 ```js
-/**
- * Permet de creer un corporate
- * @date  10/07/2023
- * @param {express.Request} req
- * @param {express.Response} res
- * @author eloge257 <nirema.eloge@mdiabox.bi>
- */
+
 const createUtilisateur = async (req, res) => {}
 ```
 

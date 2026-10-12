@@ -9,7 +9,7 @@ const profiles = require("../../models/admin/Profils")
  * Lister tous les demandes des courses
  * @param {express.Request} req
  * @param {express.Response} res
- * @author deco257
+ * @author 
  */
 const findAll = async (req, res) => {
    try {
@@ -99,7 +99,7 @@ const findAll = async (req, res) => {
  * Permet de creer le modele de la voiture
  * @param {express.Request} req
  * @param {express.Response} res
- * @author deco257
+ * @author 
  * @date 31/3/2025
  */
 const createprofil = async (req, res) => {

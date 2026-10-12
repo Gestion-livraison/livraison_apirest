@@ -9,7 +9,7 @@ const Sidebar_items = require("../../models/admin/Sidebar_items");
  * @date  27/06/2024
  * @param {express.Request} req
  * @param {express.Response} res
- * @author Fa_Brice <mubango.fabrice@mediabox.bi>
+ * @author Fa_Brice <mubango.fabrice.bi>
  */
 
 const findAll = async (req, res) => {

@@ -16,7 +16,7 @@ const Profil_sidebar_items = require("../../models/Profil_sidebar_items")
  * @param {express.Request} req
  * @param {express.Response} res
  *  COMMENTAIRE  NOM_GROUP_INTL, COMMENTAIRE_TEXT}
- * @author abdillah <abdillah@mediabox.bi>
+ * @author  <>
  */
 
 /**

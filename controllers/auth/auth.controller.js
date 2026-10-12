@@ -4,7 +4,7 @@ dotenv.config()
 
 /**
  * Permet de vérifier la connexion d'un utilisateur
- * @author NIREMA ELOGE <nirema.eloge@mediabox.bi>
+ * @author  <>
  * @param {express.Request} res
  * @param {express.Response} res
  */
@@ -201,7 +201,7 @@ const login = async (req, res) => {
 
 /**
  * Marque l'utilisateur comme deconnecte
- * @author Dukizwe Darcie <darcy@mediabox.bi>
+ * @author Dukizwe Darcie <>
  * @date 20/09/2023
  * @param {express.Request} req
  * @param {express.Response} res
@@ -249,7 +249,7 @@ const logout = async (req, res) => {
  * Permet de retourner un nouveau access token
  * @param {express.Request} req
  * @param {express.Response} res
- * @author darcydev <darcy@mediabox.bi>
+ * @author  <>
  * @date 20/09/2023
  */
 const getNewAccessToken = async (req, res) => {
@@ -338,7 +338,7 @@ const getNewAccessToken = async (req, res) => {
  * @date  08/02/2024
  * @param {express.Request} req
  * @param {express.Response} res
- * @author Jospin BA <jospin@mdiabox.bi>
+ * @author  <jospin@mdiabox.bi>
  */
 
 const findRolesByProfil = async (req, res) => {
@@ -393,7 +393,7 @@ const findRolesByProfil = async (req, res) => {
  * @date  14/02/2024
  * @param {express.Request} req
  * @param {express.Response} res
- * @author Jospin BA <jospin@mdiabox.bi>
+ * @author  <jospin@mdiabox.bi>
  */
 
 const findUserInfo = async (req, res) => {
@@ -492,7 +492,7 @@ const sendConfirmationCode = (numero, email, __, baseUrl) => {
    var code = generateCode(4)
    if ([...ECONET_PHONE_NUMBER_STARTS, ...LUMITEL_PHONE_NUMBER_STARTS].includes(phoneStart)) {
       //         code = generateCode(4)
-      sendSMS(numero, `${code} est votre code de confirmation sur Wasili`)
+      sendSMS(numero, `${code} est votre code de confirmation sur livraison app`)
    } else {
       //         code = DEFAULT_CODE
    }
@@ -512,7 +512,7 @@ const sendConfirmationCode = (numero, email, __, baseUrl) => {
 
 /**
  * Permet de recuperer les info de l utilisateur lors de reinitialiser le mot de passe
- * @author NIREMA ELOGE <nirema.eloge@mediabox.bi>
+ * @author  <>
  * @param {express.Request} res
  * @param {express.Response} res
  */
@@ -556,7 +556,7 @@ const getInfoByEmail = async (req, res) => {
          var code = generateCode(4)
          if ([...ECONET_PHONE_NUMBER_STARTS, ...LUMITEL_PHONE_NUMBER_STARTS].includes(phoneStart)) {
             //         code = generateCode(4)
-            sendSMS(numero, `${code} est votre code de confirmation sur Wasili`)
+            sendSMS(numero, `${code} est votre code de confirmation sur livraison app`)
          }
          const checkotp_exist = await Utilisateurs_otp_generates.findOne({
             where: { ID_UTILISATEUR: user.ID_UTILISATEUR },
@@ -611,7 +611,7 @@ const getInfoByEmail = async (req, res) => {
 
 /**
  * Permet de recuperer les info de l utilisateur lors de reinitialiser le mot de passe
- * @author NIREMA ELOGE <nirema.eloge@mediabox.bi>
+ * @author  <>
  * @param {express.Request} res
  * @param {express.Response} res
  */
@@ -692,7 +692,7 @@ const checkOTP = async (req, res) => {
  * Permet de modifier le mot de passe
  * @param {express.Request} req
  * @param {express.Response} res
- * @author ELOGE<nirema.eloge@mediabox.bi>
+ * @author ELOGE<>
  * @date 2201/2024
  */
 const changePWD = async (req, res) => {

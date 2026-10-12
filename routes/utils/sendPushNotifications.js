@@ -14,7 +14,7 @@ module.exports = async function sendPushNotifications(
   try {
     const notifee = data.notifee || {};
     const android = notifee.android || {};
-    const instance = isRider ? "wasiliRider" : "wasiliDriver";
+    const instance = isRider ? "livraison appRider" : "livraison appDriver";
     const notification = await firebase[instance]
       .messaging()
       .sendEachForMulticast({

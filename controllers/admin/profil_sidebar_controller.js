@@ -17,11 +17,11 @@ const Profil = require("../../models/admin/Profils")
  * @param {express.Request} req
  * @param {express.Response} res
  *  COMMENTAIRE  NOM_GROUP_INTL, COMMENTAIRE_TEXT}
- * @author abdillah <abdillah@mediabox.bi>
+ * @author  <>
  */
 
 /**
- *@author abdillah <abdillah@mediabix.bi>
+ *@author  <>
  FONCTION POUR LA CREATION DE COMMENTAIRE 
 
  * **/

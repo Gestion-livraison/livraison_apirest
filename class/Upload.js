@@ -44,7 +44,7 @@ class Upload {
   /**
    * Changer le chemin de destination
    * @param string path
-   * @author  <aboubakar@mediabox.bi>
+   * @author  <.bi>
    */
   setDestinationPath(path) {
     this.destinationPath = path;

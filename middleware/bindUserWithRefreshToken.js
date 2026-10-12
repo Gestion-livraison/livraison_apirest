@@ -10,7 +10,7 @@ dotenv.config();
  * @param {express.Request} request
  * @param {express.Response} response
  * @param {express.NextFunction} next
- * @author darcydev <darcy@mediabox.bi>
+ * @author  <>
  * @date 18/09/2023
  */
 const bindUserWithRefreshToken = (request, response, next) => {

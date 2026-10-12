@@ -5,7 +5,7 @@ const profil_routes = express.Router()
 /**
  * Une route qui permet de creer une nouvelle profil
  *@method POST
- * @author Eraste <eraste@mediabox.bi>
+ * @author  <.bi>
  * @url /profil/create
  */
 
@@ -14,7 +14,7 @@ profil_routes.post("/create", profil_controller.createProfil)
 /**
  * Une route qui permet de lister tous les Profil
  *@method GET
- * @author Eraste <eraste@mediabox.bi>
+ * @author  <.bi>
  * @url /profil/all/
  */
 

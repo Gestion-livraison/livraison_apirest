@@ -12,7 +12,7 @@ const Sidebar_items_groups = require("../../../models/Sidebar_items_groups");
  * @date  27/06/2024
  * @param {express.Request} req
  * @param {express.Response} res
- * @author Jospin BA <jospin@mediabox.bi>
+ * @author  <>
  */
 
 const createSidebarItem = async (req, res) => {
@@ -100,7 +100,7 @@ const createSidebarItem = async (req, res) => {
  * @date  27/06/2024
  * @param {express.Request} req
  * @param {express.Response} res
- * @author Jospin BA <jospin@mediabox.bi>
+ * @author  <>
  */
 
 const findAll = async (req, res) => {
@@ -245,7 +245,7 @@ const findAll = async (req, res) => {
  * @date  28/06/2024
  * @param {express.Request} req
  * @param {express.Response} res
- * @author Jospin BA <jospin@mediabox.bi>
+ * @author  <>
  */
 
 const deleteItems = async (req, res) => {
@@ -279,7 +279,7 @@ const deleteItems = async (req, res) => {
  * @date  28/06/2024
  * @param {express.Request} req
  * @param {express.Response} res
- * @author Jospin BA <jospin@mediabox.bi>
+ * @author  <>
  */
 
 const findOneItemGroup = async (req, res) => {
@@ -319,7 +319,7 @@ const findOneItemGroup = async (req, res) => {
  * @date  28/06/2024
  * @param {express.Request} req
  * @param {express.Response} res
- * @author Jospin BA <jospin@mediabox.bi>
+ * @author  <>
  */
 
 const createSidebarItemGroup = async (req, res) => {
@@ -397,7 +397,7 @@ const createSidebarItemGroup = async (req, res) => {
  * @date  28/06/2024
  * @param {express.Request} req
  * @param {express.Response} res
- * @author Jospin BA <jospin@mediabox.bi>
+ * @author  <>
  */
 
 const updateSidebarItemGroup = async (req, res) => {
@@ -483,7 +483,7 @@ const updateSidebarItemGroup = async (req, res) => {
  * @date  28/06/2024
  * @param {express.Request} req
  * @param {express.Response} res
- * @author Jospin BA <jospin@mediabox.bi>
+ * @author  <>
  */
 
 const deleteItemsSideBar = async (req, res) => {
@@ -517,7 +517,7 @@ const deleteItemsSideBar = async (req, res) => {
  * @date  28/06/2024
  * @param {express.Request} req
  * @param {express.Response} res
- * @author Jospin BA <jospin@mediabox.bi>
+ * @author  <>
  */
 
 const updateSidebarItem = async (req, res) => {
@@ -613,7 +613,7 @@ const updateSidebarItem = async (req, res) => {
  * @date  28/06/2024
  * @param {express.Request} req
  * @param {express.Response} res
- * @author Jospin BA <jospin@mediabox.bi>
+ * @author  <>
  */
 
 const findOneItem = async (req, res) => {

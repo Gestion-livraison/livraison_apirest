@@ -16,7 +16,7 @@ const Profil_sidebar_items = require("../../models/admin/Profil_sidebar_items");
 
 /**
  * Permet de vérifier la connexion d'un utilisateur
- * @author deco257 <derick@mediabox.bi>
+ * @author  <>
  * @param {express.Request} res
  * @param {express.Response} res
  */
@@ -152,7 +152,7 @@ const login = async (req, res) => {
 }
 /**
  * Permet de vérifier la déconnexion d'un utilisateur
- * @author deco257 <derick@mediabox.bi>
+ * @author  <>
  * @param {express.Request} res
  * @param {express.Response} res
  */

@@ -9,7 +9,7 @@ const TIME_TO_DISCONNECT_DRIVER_IN_MINUTES = 300
 const MILLISECONDS = TIME_TO_DISCONNECT_DRIVER_IN_MINUTES * 60 * 1000
 /**
  * Un cron qui permet de deconnecter automatiquement les chauffeurs apres x temps sans faire une action sur leur appllication
- * @author Dukizwe Darcy <darcy@mediabox.bi>
+ * @author <>
  * @date 28/12/2023
  */
 const DISCONNECT_DRIVERS = (io) => {

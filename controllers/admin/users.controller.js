@@ -10,7 +10,7 @@ const profiles = require("../../models/admin/Profils")
  * Lister tous les demandes des courses
  * @param {express.Request} req
  * @param {express.Response} res
- * @author deco257
+ * @author 
  */
 const findAll = async (req, res) => {
    try {

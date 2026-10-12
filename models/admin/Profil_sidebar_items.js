@@ -5,7 +5,7 @@ const Sidebar_items = require("./Sidebar_itemsold")
 
 /**
  * fonction model pour Profil_sidebar_items
- * @author Jospin BA<jospin@mediabox.bi>
+ * @author <>
  * @date 27/06/2024
  * @returns
  */

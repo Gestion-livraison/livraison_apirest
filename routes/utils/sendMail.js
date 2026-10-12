@@ -36,8 +36,8 @@ const sendMail = async (mailOptions, templateName, data) => {
           
                               return await transporter.sendMail({
                                         from: {
-                                                  name: "Wasili Burundi",
-                                                  address: "info@wasiliburundi.bi"
+                                                  name: "livraison app Burundi",
+                                                  address: "info@livraison appburundi.bi"
                                         },
                                         html: withInlineStyle,
                                         text,
@@ -46,8 +46,8 @@ const sendMail = async (mailOptions, templateName, data) => {
                     } else {
                               return await transporter.sendMail({
                                         from: {
-                                                  name: "Wasili Burundi",
-                                                  address: "info@wasiliburundi.bi"
+                                                  name: "livraison app Burundi",
+                                                  address: "info@livraison appburundi.bi"
                                         },
                                         ...mailOptions
                               })

@@ -192,7 +192,7 @@ app.use((error, req, res, next) => {
 //             console.log(`Server started on alternative port ${altPort}`)
 //          }).on('error', (altErr) => {
 //             console.error(`Alternative port ${altPort} also in use:`, altErr.message)
-//             console.error('Please manually stop other processes or use a different port')
+//             console.error('Please manu stop other processes or use a different port')
 //             process.exit(1)
 //          })
 //       } else {

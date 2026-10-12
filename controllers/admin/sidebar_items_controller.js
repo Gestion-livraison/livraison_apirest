@@ -15,11 +15,11 @@ const Profil_sidebar_items = require("../../models/admin/Profil_sidebar_items")
  * @param {express.Request} req
  * @param {express.Response} res
  *  COMMENTAIRE  NOM, COMMENTAIRE_TEXT}
- * @author abdillah <abdillah@mediabox.bi>
+ * @author  <>
  */
 
 /**
- *@author abdillah <abdillah@mediabix.bi>
+ *@author  <>
  FONCTION POUR LA CREATION DE COMMENTAIRE 
 
  * **/

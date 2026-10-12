@@ -9,7 +9,7 @@
       "lint": "eslint .",
       "prepare": "husky"
    },
-   "author": "deco257",
+   "author": "derick",
    "license": "ISC",
    "dependencies": {
       "axios": "^1.9.0",

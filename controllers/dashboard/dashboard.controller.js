@@ -4,7 +4,7 @@ const RESPONSE_STATUS = require("../../constants/RESPONSE_STATUS")
 
 /**
  * Retourne la performance d'un chauffeur d'ajourd'hui
- * @author Dukizwe Darcie <darcy@mediabox.bi>
+ * @author Dukizwe Darcie <>
  * @param {express.Request} req
  * @param {express.Response} res
  */

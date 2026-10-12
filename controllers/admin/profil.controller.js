@@ -11,7 +11,7 @@ const Profil_sidebar_items = require("../../models/admin/Profil_sidebar_items")
  * @date  Mar 18 2025
  * @param {express.Request} req
  * @param {express.Response} res
- * @author Abdillah ally <abdillah@mediabox.bi>
+ * @author   <>
  */
 
 const createProfil = async (req, res) => {
@@ -79,7 +79,7 @@ const createProfil = async (req, res) => {
  * @date  Mar 18 2025
  * @param {express.Request} req
  * @param {express.Response} res
- * @author Eraste <eraste@mediabox.bi>
+ * @author  <.bi>
  */
 
 const findAllElements = async (req, res) => {
@@ -192,7 +192,7 @@ const findAllElements = async (req, res) => {
  * @date  Mar 18 2025
  * @param {express.Request} req
  * @param {express.Response} res
- * @author Eraste <eraste@mediabox.bi>
+ * @author  <.bi>
  */
 
 const deleteItems = async (req, res) => {
@@ -226,7 +226,7 @@ const deleteItems = async (req, res) => {
  * @date  Mar 18 2025
  * @param {express.Request} req
  * @param {express.Response} res
- * @author Eraste <eraste@mediabox.bi>
+ * @author  <.bi>
  */
 
 const findOneElement = async (req, res) => {
@@ -270,7 +270,7 @@ const findOneElement = async (req, res) => {
  * @date  18/03/2025
  * @param {express.Request} req
  * @param {express.Response} res
- * @author Eraste <eraste@mediabox.bi>
+ * @author  <.bi>
  */
 
 const updateProfil = async (req, res) => {

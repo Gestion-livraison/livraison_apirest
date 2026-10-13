@@ -80,7 +80,6 @@ const findAllclients = async (req, res) => {
             PRENOM: "PRENOM",
             EMAIL: "EMAIL",
             TELEPHONE: "TELEPHONE",
-            ADRRESSE: "ADRRESSE",
         }
 
         let orderColumn = sortableColumns[sortField] || "ID_CLIENT"
@@ -178,7 +177,7 @@ const updateClients = async (req, res) => {
     try {
         const { ID_CLIENT } = req.params
 
-        const { NOM, PRENOM, EMAIL, TELEPHONE, ADRRESSE } = req.body
+        const { NOM,PRENOM,EMAIL,TELEPHONE} = req.body
 
         const publication = await clients.findByPk(ID_CLIENT)
         if (!publication) {
@@ -195,7 +194,6 @@ const updateClients = async (req, res) => {
             PRENOM: { required: true },
             EMAIL: { required: true },
             TELEPHONE: { required: true },
-            ADRRESSE: { required: true },
         })
         await validation.run()
         if (!(await validation.isValidate())) {
@@ -213,7 +211,6 @@ const updateClients = async (req, res) => {
                 PRENOM: PRENOM || publication.PRENOM,
                 EMAIL: EMAIL || publication.EMAIL,
                 TELEPHONE: TELEPHONE || publication.TELEPHONE,
-                ADRRESSE: ADRRESSE || publication.ADRRESSE,
             },
             { ID_CLIENT: ID_CLIENT },
         )

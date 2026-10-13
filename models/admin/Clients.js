@@ -26,10 +26,6 @@ const Clients = sequelize.define(
             type: DataTypes.STRING(100),
             allowNull: false,
         },
-        ADRRESSE: {
-            type: DataTypes.STRING(200),
-            allowNull: false,
-        },
 
     },
     {

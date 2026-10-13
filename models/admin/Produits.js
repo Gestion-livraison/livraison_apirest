@@ -15,7 +15,7 @@ const Produits = sequelize.define(
             type: DataTypes.STRING(50),
             allowNull: false,
         },
-        ID_TYPE_PRODUIT: {
+        ID_TYPE_PRODUITS: {
             type: DataTypes.INTEGER,
             allowNull: false,
         },
@@ -33,6 +33,6 @@ const Produits = sequelize.define(
 )
 Produits.belongsTo(typeproduit, {
     as: 'typeproduit',
-    foreignKey: 'ID_TYPE_PRODUIT'
+    foreignKey: 'ID_TYPE_PRODUITS'
 })
 module.exports = Produits

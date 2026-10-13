@@ -15,6 +15,9 @@ const stock_routes = require('./stock.routes')
 const produit_routes = require('./produit.routes')
 const typeproduit_routes = require('./type_produit.routes')
 const employe_routes = require('./employe.routes')
+const vehicule_routes = require('./vehicule.routes');
+const modele_routes = require('./model.routes');
+const marque_routes = require('./marque.routes');
 
 const adminRouter = express.Router();
 
@@ -37,6 +40,9 @@ adminRouter.use('/stock', stock_routes)
 adminRouter.use('/produit', produit_routes)
 adminRouter.use('/typeproduit', typeproduit_routes)
 adminRouter.use('/employe', employe_routes)
+adminRouter.use('/vehicule', vehicule_routes)
+adminRouter.use('/modele', modele_routes)
+adminRouter.use('/marque', marque_routes)
 
 module.exports = adminRouter
 

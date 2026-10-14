@@ -1,5 +1,6 @@
 const { DataTypes } = require("sequelize")
 const sequelize = require("../../utils/sequerize")
+const Produits = require("./Produits")
 
 const Stock = sequelize.define(
     "Stock",
@@ -17,6 +18,10 @@ const Stock = sequelize.define(
         QUANTITE: {
             type: DataTypes.FLOAT,
             allowNull: false,
+        },
+        PRIX_TOTALE:{
+            type: DataTypes.FLOAT,
+            allowNull: false,
         }
 
     },
@@ -26,5 +31,5 @@ const Stock = sequelize.define(
         timestamps: false,
     },
 )
-
+Stock.belongsTo(Produits,{as :'produit',foreignKey:"ID_PRODUIT"})
 module.exports = Stock

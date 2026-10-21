@@ -22,6 +22,10 @@ const Produits = sequelize.define(
         PRIX_UNITAIRE: {
             type: DataTypes.FLOAT,
             allowNull: false,
+        },
+        LOGO_PATH:{
+            type:DataTypes.STRING,
+            allowNull:true
         }
 
     },

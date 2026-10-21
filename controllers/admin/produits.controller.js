@@ -5,15 +5,18 @@ const Validation = require("../../class/Validation")
 const { Op } = require("sequelize")
 const produits = require("../../models/admin/Produits")
 const typeproduits = require("../../models/admin/Type_produits")
+const IMAGES_DESTINATIONS = require("../../constants/IMAGES_DESTINATIONS")
+const CategorieUpload = require("../../class/uploads/CategorieUpload")
 /**
  * Créer un nouveau produits
  */
 const createproduits = async (req, res) => {
     try {
         const { ID_TYPE_PRODUITS, DESCRIPTION, PRIX_UNITAIRE } = req.body
-
+        const files = req.files || {}
+        const data = { ...files, ...req.body }
         // Validation
-        const validation = new Validation(req.body, {
+        const validation = new Validation(data, {
             DESCRIPTION: { required: true },
             ID_TYPE_PRODUITS: { required: true },
             PRIX_UNITAIRE: { required: true },
@@ -28,10 +31,23 @@ const createproduits = async (req, res) => {
             })
         }
 
+          const CategorieUploads = new CategorieUpload()
+      const filenames = {}
+
+      const fileKeys = [
+         "LOGO_PATH",
+      ]
+       for (const key of fileKeys) {
+         if (files[key]) {
+            const { fileInfo } = await CategorieUploads.upload(files[key], false)
+            filenames[key] = `${req.protocol}://${req.get("host")}/${IMAGES_DESTINATIONS.categorie}/${fileInfo.fileName}`
+         }
+      }
         const result = await produits.create({
             ID_TYPE_PRODUITS,
             DESCRIPTION,
             PRIX_UNITAIRE,
+             ...filenames,
         })
 
         res.status(RESPONSE_CODES.CREATED).json({

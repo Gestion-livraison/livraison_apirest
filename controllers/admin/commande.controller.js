@@ -3,10 +3,10 @@ const RESPONSE_CODES = require("../../constants/RESPONSE_CODES")
 const RESPONSE_STATUS = require("../../constants/RESPONSE_STATUS")
 const Validation = require("../../class/Validation")
 const { Op } = require("sequelize")
-const commandes = require("../../models/admin/Commande")
 const produits = require("../../models/admin/Produits")
 const clients = require("../../models/admin/Clients")
 const stocks = require("../../models/admin/Stock")
+const commande = require("../../models/admin/Commande")
 /**
  * Créer un nouveau commande
  */
@@ -30,7 +30,7 @@ const createcommande = async (req, res) => {
             })
         }
 
-        const result = await commandes.create({
+        const result = await commande.create({
             ID_CLIENT,
             ID_PRODUIT,
             QUANTITE_COMMANDER,
@@ -76,7 +76,7 @@ const findAllcommandes = async (req, res) => {
             PRIX_TOTALE: "PRIX_TOTALE",
         }
 
-        let orderColumn = sortableColumns[sortField] || "ID_PRODUITS"
+        let orderColumn = sortableColumns[sortField] || "ID_PRODUIT"
         let orderDirection = sortOrder == 1 ? "ASC" : sortOrder == -1 ? "DESC" : defaultSortDirection
 
         // Recherche globale
@@ -87,7 +87,7 @@ const findAllcommandes = async (req, res) => {
             }
         }
 
-        const result = await produits.findAndCountAll({
+        const result = await commande.findAndCountAll({
             offset: parseInt(first),
             order: [[orderColumn, orderDirection]],
             include: [
@@ -128,7 +128,7 @@ const deleteitems = async (req, res) => {
     try {
         const { ids } = req.body
         const itemsIds = JSON.parse(ids)
-        await commandes.destroy({
+        await commande.destroy({
             where: { ID_COMMANDE: { [Op.in]: itemsIds } },
         })
         res.status(RESPONSE_CODES.OK).json({
@@ -151,7 +151,7 @@ const deleteitems = async (req, res) => {
 const findOne = async (req, res) => {
     try {
         const { ID_COMMANDE } = req.params
-        const publication = await commandes.findByPk(ID_COMMANDE)
+        const publication = await commande.findByPk(ID_COMMANDE)
         if (!publication) {
             return res.status(RESPONSE_CODES.NOT_FOUND).json({
                 statusCode: RESPONSE_CODES.NOT_FOUND,
@@ -183,7 +183,7 @@ const updatecommande = async (req, res) => {
 
         const { ID_CLIENT, ID_PRODUIT, QUANTITE_COMMANDER, PRIX_TOTALE } = req.body
 
-        const publication = await commandes.findByPk(ID_COMMANDE)
+        const publication = await commande.findByPk(ID_COMMANDE)
         if (!publication) {
             return res.status(RESPONSE_CODES.NOT_FOUND).json({
                 statusCode: RESPONSE_CODES.NOT_FOUND,
@@ -206,7 +206,7 @@ const updatecommande = async (req, res) => {
             })
         }
 
-        await commandes.update(
+        await commande.update(
             {
                 ID_CLIENT: ID_CLIENT || publication.ID_CLIENT,
                 ID_PRODUIT: ID_PRODUIT || publication.ID_PRODUIT,

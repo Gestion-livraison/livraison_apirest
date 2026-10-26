@@ -9,7 +9,8 @@ const fileUpload = require("express-fileupload")
 const RESPONSE_CODES = require("./constants/RESPONSE_CODES")
 const RESPONSE_STATUS = require("./constants/RESPONSE_STATUS")
 const app = express()
-
+const swaggerUi = require("swagger-ui-express");
+const swaggerDocument = require("./swagger");
 // Load environment variables
 dotenv.config({ path: path.join(__dirname, "./.env") })
 
@@ -66,6 +67,11 @@ app.use(express.urlencoded({ extended: true }))
 app.use(express.json())
 app.use(fileUpload())
 
+app.use(
+  "/api-docs",
+  swaggerUi.serve,
+  swaggerUi.setup(swaggerDocument)
+);
 // Global middleware
 app.all("*", bindUserWithRefreshToken)
 
@@ -172,6 +178,9 @@ app.use((error, req, res, next) => {
       result: [],
    })
 })
+
+
+
 
 // Start server
 // const startServer = () => {

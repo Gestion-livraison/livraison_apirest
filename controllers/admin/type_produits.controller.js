@@ -58,7 +58,7 @@ const findAlltypeproduit = async (req, res) => {
             DESCRIPTION: "DESCRIPTION",
         }
 
-        let orderColumn = sortableColumns[sortField] || "ID_TYPE_PRODUIT"
+        let orderColumn = sortableColumns[sortField] || "ID_TYPE_PRODUITS"
         let orderDirection = sortOrder == 1 ? "ASC" : sortOrder == -1 ? "DESC" : defaultSortDirection
 
         // Recherche globale
@@ -101,7 +101,7 @@ const deleteitems = async (req, res) => {
         const { ids } = req.body
         const itemsIds = JSON.parse(ids)
         await typeproduit.destroy({
-            where: { ID_TYPE_PRODUIT: { [Op.in]: itemsIds } },
+            where: { ID_TYPE_PRODUITS: { [Op.in]: itemsIds } },
         })
         res.status(RESPONSE_CODES.OK).json({
             statusCode: RESPONSE_CODES.OK,

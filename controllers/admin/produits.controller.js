@@ -80,7 +80,7 @@ const findAllproduits = async (req, res) => {
             include: [
                 {
                     model: typeproduits,
-                    as: "type_produit",
+                    as: "typeproduit",
                 }
             ],
             where: whereCondition,

@@ -36,7 +36,7 @@ const commande = sequelize.define(
         },
         ID_STATUT: {
             type: DataTypes.TINYINT,
-            allowNull: false,
+            allowNull: true,
         },
 
     },

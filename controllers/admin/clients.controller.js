@@ -12,7 +12,7 @@ const bcrypts = require("bcrypt");
  */
 const createClients = async (req, res) => {
     try {
-        const { ID_TYPE_CLIENT, NOM, PRENOM, EMAIL, TELEPHONE, ADRRESSE } = req.body
+        const { ID_TYPE_CLIENT, NOM, PRENOM, EMAIL, TELEPHONE, ADRESSE } = req.body
 
         // Validation
         const validation = new Validation(req.body, {
@@ -20,7 +20,7 @@ const createClients = async (req, res) => {
             PRENOM: { required: true },
             EMAIL: { required: true },
             TELEPHONE: { required: true },
-            ADRRESSE: { required: true },
+            ADRESSE: { required: true },
         })
         await validation.run()
         if (!(await validation.isValidate())) {
@@ -38,7 +38,7 @@ const createClients = async (req, res) => {
             PRENOM,
             EMAIL,
             TELEPHONE,
-            ADRRESSE,
+            ADRESSE,
         })
         const lastid = result.toJSON().ID_CLIENT
         const pwd = bcrypts.hashSync("123456", 10)

@@ -7,6 +7,7 @@ const produits = require("../../models/admin/Produits")
 const clients = require("../../models/admin/Clients")
 const stocks = require("../../models/admin/Stock")
 const commande = require("../../models/admin/Commande")
+const sequelize = commande.sequelize
 /**
  * Créer un nouveau commande
  */
@@ -30,27 +31,45 @@ const createcommande = async (req, res) => {
             })
         }
 
-        const result = await commande.create({
-            ID_CLIENT,
-            ID_PRODUIT,
-            QUANTITE_COMMANDER,
-            PRIX_TOTALE,
-            STATUT: 1,
-        })
+        const qte = parseInt(QUANTITE_COMMANDER, 10)
+        if (!Number.isInteger(qte) || qte <= 0) {
+            return res.status(RESPONSE_CODES.UNPROCESSABLE_ENTITY).json({
+                statusCode: RESPONSE_CODES.UNPROCESSABLE_ENTITY,
+                httpStatus: RESPONSE_STATUS.UNPROCESSABLE_ENTITY,
+                message: "Quantité invalide",
+            })
+        }
 
-        await stocks.update(
-            {
-                QUANTITE: sequelize.literal(`QUANTITE - ${QUANTITE_COMMANDER}`)
-            },
-            { where: { ID_PRODUIT: ID_PRODUIT } }
-        )
+        const t = await sequelize.transaction()
+        try {
+            const result = await commande.create(
+                {
+                    ID_CLIENT,
+                    ID_PRODUIT,
+                    QUANTITE_COMMANDER: qte,
+                    PRIX_TOTALE,
+                    ID_STATUT: 1, // 1 = en attente
+                },
+                { transaction: t },
+            )
 
-        res.status(RESPONSE_CODES.CREATED).json({
-            statusCode: RESPONSE_CODES.CREATED,
-            httpStatus: RESPONSE_STATUS.CREATED,
-            message: "Commande créée avec succès.",
-            result,
-        })
+       await stocks.decrement("QUANTITE", {
+    by: qte,
+    where: { ID_PRODUIT },
+    transaction: t,
+         })
+
+            await t.commit()
+            return res.status(RESPONSE_CODES.CREATED).json({
+                statusCode: RESPONSE_CODES.CREATED,
+                httpStatus: RESPONSE_STATUS.CREATED,
+                message: "Commande créée avec succès.",
+                result,
+            })
+        } catch (e) {
+            await t.rollback()
+            throw e
+        }
     } catch (error) {
         res.status(RESPONSE_CODES.INTERNAL_SERVER_ERROR).json({
             statusCode: RESPONSE_CODES.INTERNAL_SERVER_ERROR,
@@ -59,7 +78,6 @@ const createcommande = async (req, res) => {
         })
     }
 }
-
 /**
  * Lister tous les  commandes (avec pagination, tri, recherche)
  */
@@ -180,7 +198,6 @@ const findOne = async (req, res) => {
 const updatecommande = async (req, res) => {
     try {
         const { ID_COMMANDE } = req.params
-
         const { ID_CLIENT, ID_PRODUIT, QUANTITE_COMMANDER, PRIX_TOTALE } = req.body
 
         const publication = await commande.findByPk(ID_COMMANDE)
@@ -192,35 +209,58 @@ const updatecommande = async (req, res) => {
             })
         }
 
-        // Validation optionnelle
-        const validation = new Validation(req.body, {
-            DESCRIPTION: { required: false },
-        })
-        await validation.run()
-        if (!(await validation.isValidate())) {
+        // Seule une commande « en attente » (statut 1, ou vide) est modifiable
+        const statut = Number(publication.ID_STATUT ?? 1)
+        if (statut !== 1) {
             return res.status(RESPONSE_CODES.UNPROCESSABLE_ENTITY).json({
                 statusCode: RESPONSE_CODES.UNPROCESSABLE_ENTITY,
                 httpStatus: RESPONSE_STATUS.UNPROCESSABLE_ENTITY,
-                message: "Problème de validation",
-                result: await validation.getErrors(),
+                message: "Seule une commande en attente peut être modifiée",
             })
         }
 
-        await commande.update(
-            {
-                ID_CLIENT: ID_CLIENT || publication.ID_CLIENT,
-                ID_PRODUIT: ID_PRODUIT || publication.ID_PRODUIT,
-                QUANTITE_COMMANDER: QUANTITE_COMMANDER || publication.QUANTITE_COMMANDER,
-                PRIX_TOTALE: PRIX_TOTALE || publication.PRIX_TOTALE,
-            },
-            { ID_COMMANDE: ID_COMMANDE },
-        )
+        const qte = QUANTITE_COMMANDER
+            ? parseInt(QUANTITE_COMMANDER, 10)
+            : publication.QUANTITE_COMMANDER
+        if (!Number.isInteger(qte) || qte <= 0) {
+            return res.status(RESPONSE_CODES.UNPROCESSABLE_ENTITY).json({
+                statusCode: RESPONSE_CODES.UNPROCESSABLE_ENTITY,
+                httpStatus: RESPONSE_STATUS.UNPROCESSABLE_ENTITY,
+                message: "Quantité invalide",
+            })
+        }
 
+        const delta = qte - publication.QUANTITE_COMMANDER // positif = plus de stock utilisé
+        const t = await sequelize.transaction()
+        try {
+            await commande.update(
+                {
+                    ID_CLIENT: ID_CLIENT || publication.ID_CLIENT,
+                    ID_PRODUIT: ID_PRODUIT || publication.ID_PRODUIT,
+                    QUANTITE_COMMANDER: qte,
+                    PRIX_TOTALE: PRIX_TOTALE || publication.PRIX_TOTALE,
+                },
+                { where: { ID_COMMANDE }, transaction: t },
+            )
+            if (delta !== 0) {
+               await stocks.decrement("QUANTITE", {
+    by: delta,
+    where: { ID_PRODUIT: publication.ID_PRODUIT },
+    transaction: t,
+})
+            }
+            await t.commit()
+        } catch (e) {
+            await t.rollback()
+            throw e
+        }
+
+        const result = await commande.findByPk(ID_COMMANDE)
         res.status(RESPONSE_CODES.OK).json({
             statusCode: RESPONSE_CODES.OK,
             httpStatus: RESPONSE_STATUS.OK,
             message: "Commande mise à jour avec succès",
-            result: publication,
+            result,
         })
     } catch (error) {
         res.status(RESPONSE_CODES.INTERNAL_SERVER_ERROR).json({

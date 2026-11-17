@@ -7,6 +7,7 @@ const produits = require("../../models/admin/Produits")
 const clients = require("../../models/admin/Clients")
 const stocks = require("../../models/admin/Stock")
 const commande = require("../../models/admin/Commande")
+const Commande_affectation = require("../../models/admin/Commande_affectation")
 /**
  * Créer un nouveau commande
  */
@@ -231,10 +232,32 @@ const updatecommande = async (req, res) => {
     }
 }
 
+
+const affectationCommande = async (req, res) => {
+    try {
+        const { ID_COMMANDE, ID_EMPLOYE } = req.body
+        const affectation = await Commande_affectation.create({ ID_COMMANDE, ID_EMPLOYE })
+
+        res.status(RESPONSE_CODES.CREATED).json({
+            statusCode: RESPONSE_CODES.CREATED,
+            httpStatus: RESPONSE_STATUS.CREATED,
+            message: "Affectation de commande créée avec succès",
+            result: affectation,
+        })
+    } catch (error) {
+        res.status(RESPONSE_CODES.INTERNAL_SERVER_ERROR).json({
+            statusCode: RESPONSE_CODES.INTERNAL_SERVER_ERROR,
+            httpStatus: RESPONSE_STATUS.INTERNAL_SERVER_ERROR,
+            message: error.message || "Erreur interne du serveur",
+        })
+    }
+}
+
 module.exports = {
     createcommande,
     findAllcommandes,
     deleteitems,
     findOne,
     updatecommande,
+    affectationCommande,
 }

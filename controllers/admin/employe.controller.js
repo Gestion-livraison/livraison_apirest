@@ -82,7 +82,7 @@ const findAllEmployes = async (req, res) => {
             TELEPHONE: "TELEPHONE",
         }
 
-        let orderColumn = sortableColumns[sortField] || "ID_CLIENTS"
+        let orderColumn = sortableColumns[sortField] || "ID_EMPLOYE"
         let orderDirection = sortOrder == 1 ? "ASC" : sortOrder == -1 ? "DESC" : defaultSortDirection
 
         // Recherche globale
@@ -96,18 +96,6 @@ const findAllEmployes = async (req, res) => {
         const result = await employe.findAndCountAll({
             offset: parseInt(first),
             order: [[orderColumn, orderDirection]],
-            include: [
-                {
-                    model: Users,
-                    as: "user",
-                    include: [
-                        {
-                            model: profiles,
-                            as: "profil"
-                        }
-                    ]
-                }
-            ],
             where: whereCondition,
         })
 

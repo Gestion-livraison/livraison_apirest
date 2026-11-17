@@ -6,5 +6,6 @@ commande_routes.get("/", commande_controller.findAllcommandes)
 commande_routes.post("/create", commande_controller.createcommande)
 commande_routes.put("/update/:ID_COMMANDE", commande_controller.updatecommande)
 commande_routes.post("/delete", commande_controller.deleteitems)
-
+commande_routes.get("/:ID_COMMANDE", commande_controller.findOne)
+commande_routes.post("/affectation", commande_controller.affectationCommande)
 module.exports = commande_routes

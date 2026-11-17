@@ -12,7 +12,7 @@ const bcrypts = require("bcrypt");
  */
 const createClients = async (req, res) => {
     try {
-        const { ID_TYPE_CLIENT, NOM, PRENOM, EMAIL, TELEPHONE, ADRRESSE } = req.body
+        const { ID_TYPE_CLIENT, NOM, PRENOM, EMAIL, TELEPHONE, ADRESSE } = req.body
 
         // Validation
         const validation = new Validation(req.body, {
@@ -20,7 +20,7 @@ const createClients = async (req, res) => {
             PRENOM: { required: true },
             EMAIL: { required: true },
             TELEPHONE: { required: true },
-            ADRRESSE: { required: true },
+            ADRESSE: { required: true },
         })
         await validation.run()
         if (!(await validation.isValidate())) {
@@ -38,7 +38,7 @@ const createClients = async (req, res) => {
             PRENOM,
             EMAIL,
             TELEPHONE,
-            ADRRESSE,
+            ADRESSE,
         })
         const lastid = result.toJSON().ID_CLIENT
         const pwd = bcrypts.hashSync("123456", 10)
@@ -176,8 +176,7 @@ const findOne = async (req, res) => {
 const updateClients = async (req, res) => {
     try {
         const { ID_CLIENT } = req.params
-
-        const { NOM,PRENOM,EMAIL,TELEPHONE} = req.body
+        const { NOM, PRENOM, EMAIL, TELEPHONE, ADRESSE } = req.body
 
         const publication = await clients.findByPk(ID_CLIENT)
         if (!publication) {
@@ -188,12 +187,12 @@ const updateClients = async (req, res) => {
             })
         }
 
-        // Validation optionnelle
         const validation = new Validation(req.body, {
             NOM: { required: true },
             PRENOM: { required: true },
             EMAIL: { required: true },
             TELEPHONE: { required: true },
+            ADRESSE: { required: true },
         })
         await validation.run()
         if (!(await validation.isValidate())) {
@@ -211,15 +210,17 @@ const updateClients = async (req, res) => {
                 PRENOM: PRENOM || publication.PRENOM,
                 EMAIL: EMAIL || publication.EMAIL,
                 TELEPHONE: TELEPHONE || publication.TELEPHONE,
+                ADRESSE: ADRESSE || publication.ADRESSE,
             },
-            { ID_CLIENT: ID_CLIENT },
+            { where: { ID_CLIENT } },
         )
 
+        const result = await clients.findByPk(ID_CLIENT)
         res.status(RESPONSE_CODES.OK).json({
             statusCode: RESPONSE_CODES.OK,
             httpStatus: RESPONSE_STATUS.OK,
             message: "Client mis à jour avec succès",
-            result: publication,
+            result,
         })
     } catch (error) {
         res.status(RESPONSE_CODES.INTERNAL_SERVER_ERROR).json({
@@ -229,7 +230,6 @@ const updateClients = async (req, res) => {
         })
     }
 }
-
 module.exports = {
     createClients,
     findAllclients,

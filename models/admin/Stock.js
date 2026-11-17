@@ -14,6 +14,7 @@ const Stock = sequelize.define(
         ID_PRODUIT: {
             type: DataTypes.INTEGER,
             allowNull: false,
+            field: "ID_PRODUITS", // nom réel de la colonne dans la table stock
         },
         QUANTITE: {
             type: DataTypes.FLOAT,

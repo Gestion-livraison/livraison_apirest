@@ -4,7 +4,7 @@ const sequelize = require("../../utils/sequerize")
 const Typeproduits = sequelize.define(
    "Typeproduits",
    {
-      ID_TYPE_PRODUIT: {
+      ID_TYPE_PRODUITS: {
          type: DataTypes.INTEGER,
          allowNull: false,
          primaryKey: true,

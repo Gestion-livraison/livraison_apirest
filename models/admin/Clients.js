@@ -2,7 +2,7 @@ const { DataTypes } = require("sequelize")
 const sequelize = require("../../utils/sequerize")
 
 const Clients = sequelize.define(
-    "Clients",
+    "clients",
     {
         ID_CLIENT: {
             type: DataTypes.INTEGER,

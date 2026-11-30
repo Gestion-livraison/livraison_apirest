@@ -1,5 +1,5 @@
-const { DataTypes } = require("sequelize")
-const sequelize = require("../../utils/sequerize")
+const { DataTypes } = require("sequelize");
+const sequelize = require("../../utils/sequerize");
 
 const Clients = sequelize.define(
     "clients",
@@ -30,13 +30,12 @@ const Clients = sequelize.define(
             type: DataTypes.STRING(200),
             allowNull: false,
         },
-
     },
     {
         freezeTableName: true,
-        tableName: "Clients",
+        tableName: "client",
         timestamps: false,
-    },
-)
+    }
+);
 
-module.exports = Clients
+module.exports = Clients;

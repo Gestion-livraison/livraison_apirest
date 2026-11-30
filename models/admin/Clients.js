@@ -33,7 +33,7 @@ const Clients = sequelize.define(
     },
     {
         freezeTableName: true,
-        tableName: "client",
+        tableName: "clients",
         timestamps: false,
     }
 );

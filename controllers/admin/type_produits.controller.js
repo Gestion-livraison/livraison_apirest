@@ -58,7 +58,7 @@ const findAlltypeproduit = async (req, res) => {
             DESCRIPTION: "DESCRIPTION",
         }
 
-        let orderColumn = sortableColumns[sortField] || "ID_TYPE_PRODUITS"
+        let orderColumn = sortableColumns[sortField] || "ID_TYPE_PRODUIT"
         let orderDirection = sortOrder == 1 ? "ASC" : sortOrder == -1 ? "DESC" : defaultSortDirection
 
         // Recherche globale

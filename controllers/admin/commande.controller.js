@@ -8,6 +8,7 @@ const clients = require("../../models/admin/Clients")
 const stocks = require("../../models/admin/Stock")
 const commande = require("../../models/admin/Commande")
 const Commande_affectation = require("../../models/admin/Commande_affectation")
+const sequelize = require("../../utils/sequerize")
 /**
  * Créer un nouveau commande
  */

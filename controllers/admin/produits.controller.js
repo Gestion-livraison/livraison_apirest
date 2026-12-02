@@ -210,8 +210,8 @@ const updateproduits = async (req, res) => {
                 ID_TYPE_PRODUITS: ID_TYPE_PRODUITS || publication.ID_TYPE_PRODUITS,
                 DESCRIPTION: DESCRIPTION || publication.DESCRIPTION,
                 PRIX_UNITAIRE: PRIX_UNITAIRE || publication.PRIX_UNITAIRE,
-            },
-            { ID_PRODUITS: ID_PRODUITS },
+            },{
+            where: { ID_PRODUITS: ID_PRODUITS }},
         )
 
         res.status(RESPONSE_CODES.OK).json({

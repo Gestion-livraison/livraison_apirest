@@ -4,6 +4,7 @@ const RESPONSE_STATUS = require("../../constants/RESPONSE_STATUS")
 const { Op } = require("sequelize")
 const Users = require("../../models/admin/Users")
 const profiles = require("../../models/admin/Profils")
+const Employe = require("../../models/admin/Employe")
 // const Proprietaire = require("../../models/admin/Proprietaire")
 // const Assureur = require("../../models/admin/Assureur")
 /**
@@ -86,6 +87,10 @@ const findAll = async (req, res) => {
                model: profiles,
                as: "profile",
             },
+            {
+               model:Employe,
+               as:"employe"
+            }
             
          ],
       })

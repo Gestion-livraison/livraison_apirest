@@ -309,7 +309,7 @@ const updatecommandeStatus = async (req, res) => {
         }
 
        const result = await commande.update(
-        { ID_STATUT },{
+        { ID_STATUT :ID_STATUT },{
             where: { ID_COMMANDE },
         }
        )

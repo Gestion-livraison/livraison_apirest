@@ -299,8 +299,8 @@ const updatecommandeStatus = async (req, res) => {
         const { ID_COMMANDE } = req.params
         const { ID_STATUT } = req.body
 
-        const commande = await Commande.findByPk(ID_COMMANDE)
-        if (!commande) {
+        const commandes = await commande.findByPk(ID_COMMANDE)
+        if (!commandes) {
             return res.status(RESPONSE_CODES.NOT_FOUND).json({
                 statusCode: RESPONSE_CODES.NOT_FOUND,
                 httpStatus: RESPONSE_STATUS.NOT_FOUND,
@@ -308,13 +308,17 @@ const updatecommandeStatus = async (req, res) => {
             })
         }
 
-        await commande.update({ ID_STATUT })
+       const result = await commande.update(
+        { ID_STATUT },{
+            where: { ID_COMMANDE },
+        }
+       )
 
         res.status(RESPONSE_CODES.OK).json({
             statusCode: RESPONSE_CODES.OK,
             httpStatus: RESPONSE_STATUS.OK,
             message: "Statut de la commande mis à jour avec succès",
-            result: commande,
+            result: result,
         })
     } catch (error) {
         res.status(RESPONSE_CODES.INTERNAL_SERVER_ERROR).json({

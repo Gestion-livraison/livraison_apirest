@@ -12,7 +12,7 @@ const model_vehicule = require("../../models/admin/Model")
 const Users = require("../../models/admin/Users")
 const randomInt = require("../../utils/randomInt")
 const bcrypt = require("bcrypt");
-const Proprietaire = require("../../models/admin/Proprietaire")
+// const Proprietaire = require("../../models/admin/Proprietaire")
 /**
  * Lister tous les demandes des courses
  * @param {express.Request} req 
@@ -116,25 +116,25 @@ const findAll = async (req, res) => {
             },
         });
 
-        const resultss = await Promise.all(
-            result.rows.map((driverObject) => {
-                const proprietaire = driverObject.toJSON();
-                const vehiculnombre = vehicule.filter(
-                    (allC) => proprietaire.ID_ASSUREUR == allC.ID_ASSUREUR
-                );
-                return {
-                    ...proprietaire,
-                    vehiculnombre,
-                };
-            })
-        );
+        // const resultss = await Promise.all(
+        //     result.rows.map((driverObject) => {
+        //         const proprietaire = driverObject.toJSON();
+        //         const vehiculnombre = vehicule.filter(
+        //             (allC) => proprietaire.ID_ASSUREUR == allC.ID_ASSUREUR
+        //         );
+        //         return {
+        //             // ...proprietaire,
+        //             vehiculnombre,
+        //         };
+        //     })
+        // );
 
         res.status(RESPONSE_CODES.OK).json({
             statusCode: RESPONSE_CODES.OK,
             httpStatus: RESPONSE_STATUS.OK,
             message: "Liste des modeles des voitures",
             result: {
-                data: resultss,
+                data: result.rows,
                 totalRecords: result.count, // Use actual count instead of rows.length
             }
         })
@@ -230,10 +230,7 @@ const findAllbyid = async (req, res) => {
                             model: model_vehicule,
                             as: 'modele'
                         },
-                        {
-                           model: Proprietaire,
-                           as: "proprietaire",
-                        },
+                        
         
                     ],
                     where: {
@@ -351,15 +348,15 @@ const create_assureur = async (req, res) => {
 
         });
         const idassureur= datainsert.toJSON().ID_ASSUREUR 
-         await Users.create({
-            IDENTIFICATION:identificationCode,
-            USER_NAME:EMAIL,
-            TELEPHONE,
-            PASSWORD:hashedPassword,
-            PROFIL_ID:1,
-            STATUT:1,
-            ID_ASSURREUR:idassureur
-        });
+        //  await Users.create({
+        //     IDENTIFICATION:identificationCode,
+        //     USER_NAME:EMAIL,
+        //     TELEPHONE,
+        //     PASSWORD:hashedPassword,
+        //     PROFIL_ID:1,
+        //     STATUT:1,
+        //     ID_ASSURREUR:idassureur
+        // });
         res.status(RESPONSE_CODES.CREATED).json({
             statusCode: RESPONSE_CODES.CREATED,
             httpStatus: RESPONSE_STATUS.CREATED,

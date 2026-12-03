@@ -38,6 +38,7 @@ const createEmploye = async (req, res) => {
             PRENOM,
             EMAIL,
             TELEPHONE,
+            IS_ACTIF: 1,
         })
         const lastid = result.toJSON().ID_EMPLOYE
         const pwd = bcrypts.hashSync("123456", 10)

@@ -41,7 +41,7 @@ adminRouter.use('/produit', produit_routes)
 adminRouter.use('/typeproduit', typeproduit_routes)
 adminRouter.use('/employe', employe_routes)
 adminRouter.use('/vehicule', vehicule_routes)
-adminRouter.use('/modele', modele_routes)
+adminRouter.use('/model', modele_routes)
 adminRouter.use('/marque', marque_routes)
 
 module.exports = adminRouter

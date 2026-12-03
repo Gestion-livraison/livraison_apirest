@@ -13,7 +13,7 @@ const profiles = require('../../models/admin/Profils');
  */
 const createEmploye = async (req, res) => {
     try {
-        const { ID_TYPE_CLIENT, NOM, PRENOM, EMAIL, TELEPHONE } = req.body
+        const { ID_PROFIL, NOM, PRENOM, EMAIL, TELEPHONE } = req.body
 
         // Validation
         const validation = new Validation(req.body, {
@@ -34,7 +34,6 @@ const createEmploye = async (req, res) => {
         }
 
         const result = await employe.create({
-            ID_TYPE_CLIENT,
             NOM,
             PRENOM,
             EMAIL,
@@ -46,9 +45,10 @@ const createEmploye = async (req, res) => {
         await Users.create({
             USER_NAME: EMAIL,
             TELEPHONE,
-            ID_CLIENT: lastid,
+            ID_EMPLOYE: lastid,
             PASSWORD: pwd,
             STATUT: 1,
+            PROFIL_ID: ID_PROFIL,
         })
 
         res.status(RESPONSE_CODES.CREATED).json({

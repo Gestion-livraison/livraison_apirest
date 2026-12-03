@@ -294,12 +294,43 @@ const affectationCommande = async (req, res) => {
 }
 
 
+const updatecommandeStatus = async (req, res) => {
+    try {
+        const { ID_COMMANDE } = req.params
+        const { ID_STATUT } = req.body
+
+        const commande = await Commande.findByPk(ID_COMMANDE)
+        if (!commande) {
+            return res.status(RESPONSE_CODES.NOT_FOUND).json({
+                statusCode: RESPONSE_CODES.NOT_FOUND,
+                httpStatus: RESPONSE_STATUS.NOT_FOUND,
+                message: "Commande non trouvée",
+            })
+        }
+
+        await commande.update({ ID_STATUT })
+
+        res.status(RESPONSE_CODES.OK).json({
+            statusCode: RESPONSE_CODES.OK,
+            httpStatus: RESPONSE_STATUS.OK,
+            message: "Statut de la commande mis à jour avec succès",
+            result: commande,
+        })
+    } catch (error) {
+        res.status(RESPONSE_CODES.INTERNAL_SERVER_ERROR).json({
+            statusCode: RESPONSE_CODES.INTERNAL_SERVER_ERROR,
+            httpStatus: RESPONSE_STATUS.INTERNAL_SERVER_ERROR,
+            message: error.message || "Erreur interne du serveur",
+        })
+    }
+}
 
 
 module.exports = {
     createcommande,
     findAllcommandes,
     deleteitems,
+    updatecommandeStatus,
     findOne,
     updatecommande,
     affectationCommande,

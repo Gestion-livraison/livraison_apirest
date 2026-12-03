@@ -27,7 +27,7 @@ const Commande_affectation = sequelize.define(
     },
     {
         freezeTableName: true,
-        tableName: "Commande_affectation",
+        tableName: "commande_affectation",
         timestamps: false,
     },
 )

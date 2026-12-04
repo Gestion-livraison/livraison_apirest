@@ -272,7 +272,54 @@ const updatecommande = async (req, res) => {
         })
     }
 }
+/** Commandes affectées à un livreur */
+const mesLivraisons = async (req, res) => {
+    try {
+        const { ID_EMPLOYE } = req.query
+        if (!ID_EMPLOYE) {
+            return res.status(RESPONSE_CODES.UNPROCESSABLE_ENTITY).json({
+                statusCode: RESPONSE_CODES.UNPROCESSABLE_ENTITY,
+                httpStatus: RESPONSE_STATUS.UNPROCESSABLE_ENTITY,
+                message: "ID_EMPLOYE obligatoire",
+            })
+        }
 
+        const affectations = await Commande_affectation.findAll({
+            where: { ID_EMPLOYE },
+            order: [["DATE_AFFECTATION", "DESC"]],
+            include: [
+                {
+                    model: commande,
+                    as: "commande",
+                    required: true,
+                    include: [
+                        { model: clients, as: "client" },
+                        { model: produits, as: "produit" },
+                    ],
+                },
+            ],
+        })
+
+        const data = affectations.map((a) => ({
+            ...a.commande.toJSON(),
+            DATE_AFFECTATION: a.DATE_AFFECTATION,
+            ID_EMPLOYE: a.ID_EMPLOYE,
+        }))
+
+        res.status(RESPONSE_CODES.OK).json({
+            statusCode: RESPONSE_CODES.OK,
+            httpStatus: RESPONSE_STATUS.OK,
+            message: "Livraisons du livreur récupérées avec succès",
+            result: { data, totalRecords: data.length },
+        })
+    } catch (error) {
+        res.status(RESPONSE_CODES.INTERNAL_SERVER_ERROR).json({
+            statusCode: RESPONSE_CODES.INTERNAL_SERVER_ERROR,
+            httpStatus: RESPONSE_STATUS.INTERNAL_SERVER_ERROR,
+            message: error.message || "Erreur interne du serveur",
+        })
+    }
+}
 
 const affectationCommande = async (req, res) => {
     try {
@@ -330,6 +377,7 @@ const updatecommandeStatus = async (req, res) => {
     }
 }
 
+
 const fetchcommandeaffectation = async (req, res) => {
     try {
         const {ID_EMPLOYE } = req.query
@@ -380,4 +428,6 @@ module.exports = {
     updatecommande,
     affectationCommande,
     fetchcommandeaffectation,
+    mesLivraisons
 }
+

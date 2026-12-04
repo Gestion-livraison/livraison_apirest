@@ -8,6 +8,7 @@ const clients = require("../../models/admin/Clients")
 const stocks = require("../../models/admin/Stock")
 const commande = require("../../models/admin/Commande")
 const Commande_affectation = require("../../models/admin/Commande_affectation")
+const employes = require("../../models/admin/Employe")
 const sequelize = require("../../utils/sequerize")
 /**
  * Créer un nouveau commande
@@ -329,6 +330,46 @@ const updatecommandeStatus = async (req, res) => {
     }
 }
 
+const fetchcommandeaffectation = async (req, res) => {
+    try {
+        const {ID_EMPLOYE } = req.query
+
+        const whereCondition = {}
+        if (ID_EMPLOYE) {
+            whereCondition.ID_EMPLOYE = ID_EMPLOYE
+        }
+        const affectations = await Commande_affectation.findAll({
+            where:{
+                ...whereCondition,
+            } 
+            ,  
+            include: [
+                {
+                    model: commande,
+                    as: "commande",
+                },
+                {
+                    model: employes,
+                    as: "employe",
+                }
+            ],
+        })
+
+        res.status(RESPONSE_CODES.OK).json({
+            statusCode: RESPONSE_CODES.OK,
+            httpStatus: RESPONSE_STATUS.OK,
+            message: "Liste des affectations de commande récupérée avec succès",
+            result: affectations,
+        })
+
+    } catch (error) {
+        res.status(RESPONSE_CODES.INTERNAL_SERVER_ERROR).json({
+            statusCode: RESPONSE_CODES.INTERNAL_SERVER_ERROR,
+            httpStatus: RESPONSE_STATUS.INTERNAL_SERVER_ERROR,
+            message: error.message || "Erreur interne du serveur",
+        })
+    }
+}
 
 module.exports = {
     createcommande,
@@ -338,4 +379,5 @@ module.exports = {
     findOne,
     updatecommande,
     affectationCommande,
+    fetchcommandeaffectation,
 }

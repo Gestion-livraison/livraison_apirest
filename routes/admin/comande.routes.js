@@ -9,4 +9,5 @@ commande_routes.post("/delete", commande_controller.deleteitems)
 commande_routes.get("/:ID_COMMANDE", commande_controller.findOne)
 commande_routes.post("/affectation", commande_controller.affectationCommande)
 commande_routes.put("/status/:ID_COMMANDE", commande_controller.updatecommandeStatus)
+commande_routes.get("/affectation/:ID_EMPLOYE", commande_controller.fetchcommandeaffectation)
 module.exports = commande_routes

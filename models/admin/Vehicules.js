@@ -26,10 +26,10 @@ const Vehicules = sequelize.define("tr_vehicule", {
         type: DataTypes.STRING(100),
         allowNull: false,
     },
-    PROPRIETAIRE_ID: {
-        type: DataTypes.INTEGER,
-        allowNull: false
-    },
+    // PROPRIETAIRE_ID: {
+    //     type: DataTypes.INTEGER,
+    //     allowNull: false
+    // },
     USAGE_ID: {
         type: DataTypes.INTEGER,
         allowNull: false

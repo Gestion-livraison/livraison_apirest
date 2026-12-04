@@ -86,15 +86,15 @@ const findAll = async (req, res) => {
       let whereConditions = { ...globalSearchWhereLike }
 
       // Priority: user filter first, then assureur filter
-      if (user && user.trim() !== "") {
-         whereConditions.PROPRIETAIRE_ID = user
-      } else if (assureur && assureur.trim() !== "") {
-         whereConditions.ID_ASSUREUR = assureur
-      }
-      // If neither has value, show default list (no additional filters)
-      if (typeproprio && typeproprio.trim() !== "") {
-         whereConditions["$proprietaire.type_proprio.TYPE_PROPRIETAIRE_ID$"] = typeproprio
-      }
+      // if (user && user.trim() !== "") {
+      //    whereConditions.PROPRIETAIRE_ID = user
+      // } else if (assureur && assureur.trim() !== "") {
+      //    whereConditions.ID_ASSUREUR = assureur
+      // }
+      // // If neither has value, show default list (no additional filters)
+      // if (typeproprio && typeproprio.trim() !== "") {
+      //    whereConditions["$proprietaire.type_proprio.TYPE_PROPRIETAIRE_ID$"] = typeproprio
+      // }
 
       const result = await Vehicules.findAndCountAll({
          limit: parseInt(rows),
@@ -242,7 +242,7 @@ const createVehicule = async (req, res) => {
          ID_MARQUE,
          ID_MODELE,
          PLAQUE,
-         PROPRIETAIRE_ID,
+         // PROPRIETAIRE_ID,
          ANNEE_FABRICATION,
          NUMERO_CHASSIS,
          COULEUR,
@@ -265,7 +265,7 @@ const createVehicule = async (req, res) => {
          ID_MARQUE: { required: true },
          ID_MODELE: { required: true },
          PLAQUE: { required: true },
-         PROPRIETAIRE_ID: { required: true },
+         // PROPRIETAIRE_ID: { required: true },
          ANNEE_FABRICATION: { required: true },
          NUMERO_CHASSIS: { required: true },
          COULEUR: { required: true },
@@ -317,7 +317,7 @@ const createVehicule = async (req, res) => {
          ID_MARQUE,
          ID_MODELE,
          PLAQUE,
-         PROPRIETAIRE_ID,
+         // PROPRIETAIRE_ID,
          ANNEE_FABRICATION,
          NUMERO_CHASSIS,
          COULEUR,
@@ -369,7 +369,7 @@ const updateVehicule = async (req, res) => {
          ID_MARQUE,
          ID_MODELE,
          PLAQUE,
-         PROPRIETAIRE_ID,
+         // PROPRIETAIRE_ID,
          ANNEE_FABRICATION,
          NUMERO_CHASSIS,
          COULEUR,
@@ -406,9 +406,9 @@ const updateVehicule = async (req, res) => {
          PLAQUE: {
             required: true,
          },
-         PROPRIETAIRE_ID: {
-            required: true,
-         },
+         // PROPRIETAIRE_ID: {
+         //    required: true,
+         // },
          USAGE_ID: {
             required: true,
          },
@@ -515,7 +515,7 @@ const updateVehicule = async (req, res) => {
             ID_MARQUE,
             ID_MODELE,
             PLAQUE,
-            PROPRIETAIRE_ID,
+            // PROPRIETAIRE_ID,
             USAGE_ID: 1,
             ANNEE_FABRICATION,
             NUMERO_CHASSIS,
@@ -685,10 +685,7 @@ const findAllcode = async (req, res) => {
                as: "modele",
             },
             
-            {
-               model: shift_vehicule,
-               as: "shift_vehicule",
-            },
+         
          ],
          where: {
             CODE: CODE,

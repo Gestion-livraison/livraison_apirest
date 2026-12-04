@@ -377,6 +377,7 @@ const updatecommandeStatus = async (req, res) => {
 }
 
 
+
 module.exports = {
     createcommande,
     findAllcommandes,
@@ -385,4 +386,6 @@ module.exports = {
     findOne,
     updatecommande,
     affectationCommande,
+    mesLivraisons
 }
+

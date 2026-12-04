@@ -275,7 +275,6 @@ const createVehicule = async (req, res) => {
          DATE_DEBUT_CONTROTECHNIK: { required: true },
          DATE_FIN_CONTROTECHNIK: { required: true },
          ID_ASSUREUR: { required: true },
-         ID_SERVICE: { required: true },
       })
 
       await validation.run()
@@ -336,7 +335,7 @@ const createVehicule = async (req, res) => {
          STAT_NOTIFICATION: 1,
          USAGE_ID: 1,
          ID_ASSUREUR,
-         ID_SERVICE,
+        
       })
 
       res.status(RESPONSE_CODES.CREATED).json({

@@ -215,5 +215,5 @@ const changerMotDePasse = async (req, res) => {
 
 module.exports = {
   login,
-  // logout
+  changerMotDePasse,
 };

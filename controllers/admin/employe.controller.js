@@ -13,7 +13,8 @@ const profiles = require('../../models/admin/Profils');
  */
 const createEmploye = async (req, res) => {
     try {
-        const { ID_PROFIL, NOM, PRENOM, EMAIL, TELEPHONE } = req.body
+     
+const { ID_TYPE_CLIENT, NOM, PRENOM, EMAIL, TELEPHONE, ADRESSE, PASSWORD } = req.body
 
         // Validation
         const validation = new Validation(req.body, {
@@ -41,7 +42,8 @@ const createEmploye = async (req, res) => {
             IS_ACTIF: 1,
         })
         const lastid = result.toJSON().ID_EMPLOYE
-        const pwd = bcrypts.hashSync("123456", 10)
+       
+const pwd = bcrypts.hashSync(PASSWORD ? String(PASSWORD) : "123456", 10)
 
         await Users.create({
             USER_NAME: EMAIL,

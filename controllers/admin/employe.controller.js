@@ -14,7 +14,6 @@ const profiles = require('../../models/admin/Profils');
 const createEmploye = async (req, res) => {
     try {
         const { ID_PROFIL, NOM, PRENOM, EMAIL, TELEPHONE } = req.body
-
         // Validation
         const validation = new Validation(req.body, {
             NOM: { required: true },

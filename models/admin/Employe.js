@@ -1,6 +1,6 @@
 const { DataTypes } = require("sequelize")
 const sequelize = require("../../utils/sequerize")
-const Profils = require("./Profils")
+
 const Employe = sequelize.define(
     "Employe",
     {
@@ -38,8 +38,5 @@ const Employe = sequelize.define(
         timestamps: false,
     },
 )
-Employe.belongsTo(Profils, {
-    foreignKey: "ID_PROFIL",
-    as: "profile",
-})
+
 module.exports = Employe

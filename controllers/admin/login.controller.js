@@ -156,8 +156,100 @@ const login = async (req, res) => {
  * @param {express.Request} res
  * @param {express.Response} res
  */
+/** Change le mot de passe : l'ancien mot de passe prouve l'identité */
+const changerMotDePasse = async (req, res) => {
+   try {
+      const { USER_NAME, ANCIEN_PASSWORD, NOUVEAU_PASSWORD } = req.body;
 
+      const refuser = (code, status, message) => {
+         return res.status(code).json({
+            statusCode: code,
+            httpStatus: status,
+            message,
+         });
+      };
+
+      if (!USER_NAME || !ANCIEN_PASSWORD || !NOUVEAU_PASSWORD) {
+         return refuser(
+            RESPONSE_CODES.UNPROCESSABLE_ENTITY,
+            RESPONSE_STATUS.UNPROCESSABLE_ENTITY,
+            "Tous les champs sont obligatoires"
+         );
+      }
+
+      if (String(NOUVEAU_PASSWORD).length < 6) {
+         return refuser(
+            RESPONSE_CODES.UNPROCESSABLE_ENTITY,
+            RESPONSE_STATUS.UNPROCESSABLE_ENTITY,
+            "Le nouveau mot de passe doit contenir au moins 6 caractères"
+         );
+      }
+
+      if (NOUVEAU_PASSWORD === ANCIEN_PASSWORD) {
+         return refuser(
+            RESPONSE_CODES.UNPROCESSABLE_ENTITY,
+            RESPONSE_STATUS.UNPROCESSABLE_ENTITY,
+            "Le nouveau mot de passe doit être différent de l'ancien"
+         );
+      }
+
+      const user = await Utilisateurs.findOne({
+         where: { USER_NAME },
+      });
+
+      if (!user) {
+         return refuser(
+            RESPONSE_CODES.NOT_FOUND,
+            RESPONSE_STATUS.NOT_FOUND,
+            "Utilisateur introuvable"
+         );
+      }
+
+      const ancienOk = await bcrypt.compare(
+         String(ANCIEN_PASSWORD),
+         user.PASSWORD
+      );
+
+      if (!ancienOk) {
+         return refuser(
+            RESPONSE_CODES.UNAUTHORIZED,
+            RESPONSE_STATUS.UNAUTHORIZED,
+            "Ancien mot de passe incorrect"
+         );
+      }
+
+      const hash = await bcrypt.hash(String(NOUVEAU_PASSWORD), 10);
+
+      const [updated] = await Utilisateurs.update(
+         { PASSWORD: hash },
+         { where: { USER_ID: user.USER_ID } }
+      );
+
+      if (updated === 0) {
+         return refuser(
+            RESPONSE_CODES.INTERNAL_SERVER_ERROR,
+            RESPONSE_STATUS.INTERNAL_SERVER_ERROR,
+            "La modification du mot de passe a échoué"
+         );
+      }
+
+      return res.status(RESPONSE_CODES.OK).json({
+         statusCode: RESPONSE_CODES.OK,
+         httpStatus: RESPONSE_STATUS.OK,
+         message: "Mot de passe modifié avec succès",
+      });
+
+   } catch (error) {
+      console.error("Erreur changerMotDePasse :", error);
+
+      return res.status(RESPONSE_CODES.INTERNAL_SERVER_ERROR).json({
+         statusCode: RESPONSE_CODES.INTERNAL_SERVER_ERROR,
+         httpStatus: RESPONSE_STATUS.INTERNAL_SERVER_ERROR,
+         message: error.message || "Erreur interne du serveur",
+      });
+   }
+};
 module.exports = {
   login,
-  // logout
+  changerMotDePasse,
 };

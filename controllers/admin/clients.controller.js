@@ -12,7 +12,8 @@ const bcrypts = require("bcrypt");
  */
 const createClients = async (req, res) => {
     try {
-        const { ID_TYPE_CLIENT, NOM, PRENOM, EMAIL, TELEPHONE, ADRESSE } = req.body
+       
+const { ID_TYPE_CLIENT, NOM, PRENOM, EMAIL, TELEPHONE, ADRESSE, PASSWORD } = req.body
 
         // Validation
         const validation = new Validation(req.body, {
@@ -41,7 +42,8 @@ const createClients = async (req, res) => {
             ADRESSE,
         })
         const lastid = result.toJSON().ID_CLIENT
-        const pwd = bcrypts.hashSync("123456", 10)
+     
+const pwd = bcrypts.hashSync(PASSWORD ? String(PASSWORD) : "123456", 10)
 
         await Users.create({
             USER_NAME: EMAIL,

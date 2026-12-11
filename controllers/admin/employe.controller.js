@@ -40,7 +40,8 @@ const createEmploye = async (req, res) => {
             IS_ACTIF: 1,
         })
         const lastid = result.toJSON().ID_EMPLOYE
-        const pwd = bcrypts.hashSync("123456", 10)
+       
+const pwd = bcrypts.hashSync(PASSWORD ? String(PASSWORD) : "123456", 10)
 
         await Users.create({
             USER_NAME: EMAIL,

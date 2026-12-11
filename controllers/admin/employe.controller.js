@@ -7,6 +7,7 @@ const employe = require("../../models/admin/Employe")
 const Users = require("../../models/admin/Users")
 const bcrypts = require("bcrypt");
 const profiles = require('../../models/admin/Profils');
+const Profil = require("../../models/admin/Profils")
 
 /**
  * Créer un nouveau employé
@@ -98,6 +99,11 @@ const findAllEmployes = async (req, res) => {
             offset: parseInt(first),
             order: [[orderColumn, orderDirection]],
             where: whereCondition,
+            include: [
+                {
+                    model: Profil,
+                    as: "profile",
+                }]
         })
 
         res.status(RESPONSE_CODES.OK).json({
